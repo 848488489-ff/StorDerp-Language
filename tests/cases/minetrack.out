@@ -1,0 +1,4 @@
+2b2t.org: n=5 empty=1 min=50 max=90 mean=70
+2b2t.org: P90=86 P95=88 sum=350
+mc.hypixel.net: n=5 empty=1 min=100 max=500 mean=300
+mc.hypixel.net: P90=460 P95=480 sum=1500

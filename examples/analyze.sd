@@ -1,0 +1,47 @@
+// Data analysis demo: descriptive statistics over a sales dataset.
+
+sales ! [128, 96, 145, 87, 132, 110, 155, 99, 121, 140, 78, 134]
+
+total ! sum(%sales%)
+average ! mean(%sales%)
+middle ! median(%sales%)
+common ! mode(%sales%)
+lowest ! min(%sales%)
+highest ! max(%sales%)
+spread ! stddev(%sales%)
+q1 ! percentile(%sales%, 25)
+q3 ! percentile(%sales%, 75)
+bounds ! range_stats(%sales%)
+
+export("=== Sales Analysis ===")
+export("count      : ", len(%sales%))
+export("total      : %total%")
+export("mean       : %average%")
+export("median     : %middle%")
+export("mode       : %common%")
+export("min..max   : %lowest% .. %highest%")
+export("range      : %bounds%")
+export("Q1 / Q3    : %q1% / %q3%")
+export("stddev     : %spread%")
+
+// Custom aggregation loop: count above-average days and build the filtered list.
+above ! []
+i ! 0
+loop (%i% &< len(%sales%)) {
+    v ! %sales%[%i%]
+    when (%v% &> %average%) { push(%above%, %v%) }
+    %i% &+ 1 = i
+}
+above_avg ! mean(%above%)
+export("above mean : %above%")
+export("mean of above-mean days: %above_avg%")
+
+// Normalize values to 0..100 for a tiny report.
+hi ! max(%sales%)
+lo ! min(%sales%)
+normalized ! []
+each %v% in %sales% {
+    scaled ! (%v% &- %lo%) &* 100 &/ (%hi% &- %lo%)
+    push(%normalized%, round(%scaled%))
+}
+export("normalized : %normalized%")

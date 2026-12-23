@@ -1,0 +1,27 @@
+// Recursive Fibonacci, the classic function demo.
+func fib(n) {
+    when (%n% &<= 1) { give %n% }
+    give fib(%n% &- 1) &+ fib(%n% &- 2)
+}
+
+each %i% in range(0, 12) {
+    value ! fib(%i%)
+    export("fib(%i%) = %value%")
+}
+
+// Iterative version: O(n) time instead of exponential recursion.
+func fib_fast(n) {
+    a ! 0
+    b ! 1
+    i ! 0
+    loop (%i% &< %n%) {
+        %a% &+ %b% = next
+        %b% = a
+        %next% = b
+        %i% &+ 1 = i
+    }
+    give %a%
+}
+n ! 40
+answer ! fib_fast(%n%)
+export("fib_fast(40) = %answer%")

@@ -1,0 +1,14 @@
+timestamp,ip,playerCount
+1000,mc.hypixel.net,100
+1000,2b2t.org,50
+1000,play.example.net,10
+2000,mc.hypixel.net,
+2000,2b2t.org,70
+3000,mc.hypixel.net,200
+3000,2b2t.org,
+4000,mc.hypixel.net,300
+4000,2b2t.org,60
+5000,mc.hypixel.net,400
+5000,2b2t.org,80
+6000,mc.hypixel.net,500
+6000,2b2t.org,90

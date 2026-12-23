@@ -1,0 +1,91 @@
+// Branching, loop, each, skip/stop, short-circuit evaluation.
+
+// --- when / else when / else ---
+score ! 85
+when (%score% &>= 90) {
+    export("grade: A")
+} else when (%score% &>= 80) {
+    export("grade: B")
+} else when (%score% &>= 70) {
+    export("grade: C")
+} else {
+    export("grade: F")
+}
+low ! 58
+when (%low% &>= 60) { export("pass") } else when (%low% &>= 50) { export("near pass") } else { export("fail") }
+when (false) { export("bad then") } else { export("else branch works") }
+
+// --- loop with skip / stop ---
+sum ! 0
+i ! 0
+loop (%i% &< 10) {
+    %i% &+ 1 = i
+    when (%i% &== 3) { skip }
+    when (%i% &== 8) { stop }
+    %sum% &+ %i% = sum
+}
+export("while sum: %sum% (expected 25)")
+
+// --- each with skip / stop ---
+numbers ! [5, 2, 9, 4, 7, 1]
+total ! 0
+each %v% in %numbers% {
+    when (%v% &== 9) { skip }
+    when (%v% &== 7) { stop }
+    %total% &+ %v% = total
+}
+export("each total: %total% (expected 11)")
+
+// --- nested each, skip / stop only affect the inner loop ---
+out ! []
+each %a% in [1, 2, 3] {
+    each %b% in [1, 2, 3, 4] {
+        when (%b% &== 2) { skip }
+        when (%b% &== 4) { stop }
+        %a% &* 10 &+ %b% = cell
+        push(%out%, %cell%)
+    }
+}
+export("nested: %out%")
+
+// --- each over a string ---
+chars ! []
+each %ch% in "abc" {
+    push(%chars%, upper(%ch%))
+}
+export("chars: %chars%")
+
+// --- each loop variable survives after the loop ---
+last ! 0
+each %last% in [4, 5, 6] { }
+export("last after each: %last%")
+
+// --- each snapshots the array length at loop start ---
+grow ! [1, 2, 3]
+seen ! 0
+each %g% in %grow% {
+    push(%grow%, %g% &* 10)
+    %seen% &+ 1 = seen
+}
+export("snapshot: seen=%seen% grow=%grow%")
+
+// --- short-circuit evaluation and returned operand ---
+hits ! 0
+func touch() {
+    %hits% &+ 1 = hits
+    give true
+}
+a1 ! false &and touch()
+a2 ! true &or touch()
+a3 ! true &and touch()
+a4 ! false &or touch()
+export("short hits=%hits% a1=%a1% a2=%a2% a3=%a3% a4=%a4%")
+v1 ! 0 &and (1 &/ 0)
+v2 ! "ok" &or (1 &/ 0)
+v3 ! 7 &and 9
+export("values: v1=%v1% v2=%v2% v3=%v3%")
+
+// --- loop with false condition runs zero times ---
+zero ! 0
+loop (false) { zero ! 99 }
+export("zero iterations: %zero%")

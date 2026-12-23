@@ -1,0 +1,29 @@
+// Literals, operators, precedence, strings, arrays and interpolation.
+a ! 8
+b ! 3
+add ! %a% &+ %b%
+sub ! %a% &- %b%
+mul ! %a% &* %b%
+div ! %a% &/ %b%
+mod ! %a% &% %b%
+prec ! 2 &+ 3 &* 4
+paren ! (2 &+ 3) &* 4
+neg ! &-(2 &+ 3)
+export("arith:", %add%, %sub%, %mul%, %div%, %mod%)
+export("precedence:", %prec%, %paren%, %neg%)
+export("compare:", 1 &== 1.0, 1 &!= 2, 2 &< 3, 2 &<= 2, 3 &> 2, 3 &>= 4)
+export("logic:", true &and false, true &or false, &not true)
+
+s ! "line1\nline2\tend"
+export(%s%)
+export("quotes: \"hi\" slash: \\")
+export("concat: " &+ "Stor" &+ "Derp")
+export("interp: a=%a% b=%b% unknown=%zzz% percent=100%")
+
+arr ! [10, "two", true, nil, [5, 6]]
+export("array:", %arr%)
+export("index:", %arr%[0], %arr%[1], %arr%[4], %arr%[4][1], %arr%[&-1], %arr%[99])
+export("nil: " &+ nil)
+
+// semicolons are optional
+c ! 1; c ! %c% &+ 1; export("semicolon c=%c%")

@@ -1,0 +1,29 @@
+// File I/O and simple CSV parsing.
+w1 ! write_file("sample.txt", "alpha\nbeta\ngamma\n")
+txt ! read_file("sample.txt")
+lines ! read_lines("sample.txt")
+export("write=%w1% lines=%lines%")
+export("text=[%txt%]")
+
+w2 ! write_file("data.csv", "name,score\nann,90\nbob,75\ncid,88\n")
+rows ! parse_csv(read_file("data.csv"), ",")
+export("rows=%rows%")
+
+scores ! []
+each %row% in %rows% {
+    when (%row%[0] &== "name") { skip }
+    push(%scores%, num(%row%[1]))
+}
+total ! sum(%scores%)
+m ! mean(%scores%)
+mx ! max(%scores%)
+export("scores=%scores% total=%total% mean=%m% max=%mx%")
+
+// file without trailing newline
+write_file("no_nl.txt", "one\ntwo")
+nl ! read_lines("no_nl.txt")
+export("no_nl=%nl%")
+
+// custom separator
+semi ! parse_csv("a;b\n1;2", ";")
+export("semi=%semi%")

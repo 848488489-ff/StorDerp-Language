@@ -1,0 +1,36 @@
+// Sorting demo: hand-written bubble sort vs the built-in C-speed sort().
+
+numbers ! [42, 7, 19, 3, 25, 11, 2, 31, 7, 16]
+
+// --- bubble sort written in StorDerp ---
+bubble ! [42, 7, 19, 3, 25, 11, 2, 31, 7, 16]
+n ! len(%bubble%)
+i ! 0
+loop (%i% &< %n%) {
+    j ! 0
+    swapped ! false
+    loop (%j% &< %n% &- 1 &- %i%) {
+        left ! %bubble%[%j%]
+        right ! %bubble%[%j% &+ 1]
+        when (%left% &> %right%) {
+            set(%bubble%, %j%, %right%)
+            set(%bubble%, %j% &+ 1, %left%)
+            true = swapped
+        }
+        %j% &+ 1 = j
+    }
+    when (&not %swapped%) { stop }
+    %i% &+ 1 = i
+}
+export("original    : %numbers%")
+export("bubble sort : %bubble%")
+
+// --- built-in sort (in-place, returns the array) ---
+asc ! sort([42, 7, 19, 3, 25, 11, 2, 31, 7, 16])
+desc ! rsort([42, 7, 19, 3, 25, 11, 2, 31, 7, 16])
+export("built-in asc: %asc%")
+export("built-in dsc: %desc%")
+
+words ! ["pear", "apple", "orange", "banana"]
+sorted_words ! sort(["pear", "apple", "orange", "banana"])
+export("words       : %sorted_words%")

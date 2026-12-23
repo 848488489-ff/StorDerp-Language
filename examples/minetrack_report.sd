@@ -1,0 +1,70 @@
+// MineTrack CSV report: compare 2b2t.org and Hypixel (mc.hypixel.net).
+// The CSV has columns: timestamp,ip,playerCount
+// Read the CSV file path from standard input (no prompt text).
+//
+//   storderp run examples/minetrack_report.sd < path\to\complex data.csv
+//   echo /path/to/complex data.csv | storderp run examples/minetrack_report.sd
+
+path ! input()
+rows ! parse_csv(read_file(%path%), ",")
+
+two_vals ! []
+hyp_vals ! []
+two_rows ! 0
+hyp_rows ! 0
+two_empty ! 0
+hyp_empty ! 0
+
+i ! 1
+loop (%i% &< len(%rows%)) {
+    row ! %rows%[%i%]
+    when (len(%row%) &< 3) {
+        %i% &+ 1 = i
+        skip
+    }
+    ip ! trim(%row%[1])
+    raw ! trim(%row%[2])
+    when (%ip% &== "2b2t.org" &or %ip% &== "mc.hypixel.net") {
+        when (%raw% &== "") {
+            when (%ip% &== "2b2t.org") { %two_empty% &+ 1 = two_empty }
+            when (%ip% &== "mc.hypixel.net") { %hyp_empty% &+ 1 = hyp_empty }
+            %i% &+ 1 = i
+            skip
+        }
+        value ! num(%raw%)
+        when (%ip% &== "2b2t.org") {
+            push(%two_vals%, %value%)
+            %two_rows% &+ 1 = two_rows
+        }
+        when (%ip% &== "mc.hypixel.net") {
+            push(%hyp_vals%, %value%)
+            %hyp_rows% &+ 1 = hyp_rows
+        }
+    }
+    %i% &+ 1 = i
+}
+
+two_sum ! sum(%two_vals%)
+hyp_sum ! sum(%hyp_vals%)
+two_avg ! round(mean(%two_vals%) &* 100) &/ 100
+hyp_avg ! round(mean(%hyp_vals%) &* 100) &/ 100
+two_min ! min(%two_vals%)
+two_max ! max(%two_vals%)
+two_p90 ! percentile(%two_vals%, 90)
+two_p95 ! percentile(%two_vals%, 95)
+hyp_min ! min(%hyp_vals%)
+hyp_max ! max(%hyp_vals%)
+hyp_p90 ! percentile(%hyp_vals%, 90)
+hyp_p95 ! percentile(%hyp_vals%, 95)
+
+export("=== 2b2t.org ===")
+export("samples=%two_rows% empty=%two_empty%")
+export("min=%two_min% max=%two_max% mean=%two_avg%")
+export("P90=%two_p90% P95=%two_p95%")
+export("sum=%two_sum%")
+
+export("=== mc.hypixel.net ===")
+export("samples=%hyp_rows% empty=%hyp_empty%")
+export("min=%hyp_min% max=%hyp_max% mean=%hyp_avg%")
+export("P90=%hyp_p90% P95=%hyp_p95%")
+export("sum=%hyp_sum%")

@@ -1,0 +1,12 @@
+grade: B
+near pass
+else branch works
+while sum: 25 (expected 25)
+each total: 11 (expected 11)
+nested: [11, 13, 21, 23, 31, 33]
+chars: [A, B, C]
+last after each: 6
+snapshot: seen=3 grow=[1, 2, 3, 10, 20, 30]
+short hits=2 a1=false a2=true a3=true a4=true
+values: v1=0 v2=ok v3=9
+zero iterations: 0

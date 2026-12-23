@@ -1,0 +1,65 @@
+// Strings, conversions, types and math functions.
+
+text ! "  StorDerp, Language, Fast  "
+up ! upper(%text%)
+lo ! lower("ABC def 123")
+tr ! trim("  hi \t\n")
+export("upper: [%up%]")
+export("lower: [%lo%] trim: [%tr%]")
+
+parts ! split("a,b,,c", ",")
+joined ! join(%parts%, "|")
+export("split: %parts%")
+export("join: %joined%")
+whole ! split("abc", "")
+export("split empty sep: %whole%")
+
+has1 ! contains("StorDerp", "Derp")
+has2 ! contains("StorDerp", "derp")
+idx1 ! index_of("banana", "na")
+idx2 ! index_of("banana", "zz")
+export("contains: %has1% %has2% index_of: %idx1% %idx2%")
+
+s1 ! slice("abcdef", 1, 4)
+s2 ! slice("abcdef", 2)
+s3 ! slice("abcdef", 4, 2)
+s4 ! slice("abcdef", &-3, 2)
+export("slice: [%s1%] [%s2%] [%s3%] [%s4%]")
+
+r1 ! replace("one two one", "one", "1")
+r2 ! replace("aaaa", "aa", "b")
+r3 ! replace("abc", "", "x")
+export("replace: [%r1%] [%r2%] [%r3%]")
+slen ! len("hello")
+export("len: %slen%")
+
+// conversions and types
+n1 ! num("42.5")
+n2 ! num("abc")
+n3 ! num(true)
+sx ! str(123)
+sa ! str([1, 2])
+t1 ! type(1)
+t2 ! type("x")
+t3 ! type([1])
+t4 ! type(true)
+t5 ! type(nil)
+export("num: %n1% %n2% %n3% str: %sx% %sa%")
+export("types: %t1% %t2% %t3% %t4% %t5%")
+
+// comparisons also work on strings
+export("string compare:", "apple" &< "banana", "b" &> "a", "x" &== "x", "x" &!= "y")
+
+// math
+m1 ! abs(&-3.5)
+m2 ! floor(2.9)
+m3 ! ceil(2.1)
+m4 ! round(2.5)
+m5 ! sqrt(81)
+m6 ! pow(2, 10)
+export("math: %m1% %m2% %m3% %m4% %m5% %m6%")
+
+// precedence of &not is unary (tighter than &==), so parentheses matter
+p1 ! &not (1 &== 1)
+p2 ! &not (1 &== 2)
+export("not: %p1% %p2%")

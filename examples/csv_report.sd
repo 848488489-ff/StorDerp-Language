@@ -1,0 +1,46 @@
+// CSV report demo. Run from the StorDerp-Language project root:
+//   storderp run examples/csv_report.sd
+//   storderp compile examples/csv_report.sd -o csv_report.exe
+//   csv_report.exe
+
+path ! "examples/data/scores.csv"
+rows ! parse_csv(read_file(%path%), ",")
+
+header ! %rows%[0]
+export("columns: %header%")
+export("--------------------------------------------")
+
+all_math ! []
+all_eng ! []
+all_sci ! []
+best_name ! ""
+best_total ! &-1
+
+i ! 1
+loop (%i% &< len(%rows%)) {
+    row ! %rows%[%i%]
+    name ! %row%[0]
+    math ! num(%row%[1])
+    eng ! num(%row%[2])
+    sci ! num(%row%[3])
+    total ! %math% &+ %eng% &+ %sci%
+    average ! %total% &/ 3
+    push(%all_math%, %math%)
+    push(%all_eng%, %eng%)
+    push(%all_sci%, %sci%)
+    when (%total% &> %best_total%) {
+        %total% = best_total
+        %name% = best_name
+    }
+    export("%name%: total=%total% average=%average%")
+    %i% &+ 1 = i
+}
+
+export("--------------------------------------------")
+m1 ! mean(%all_math%)
+m2 ! mean(%all_eng%)
+m3 ! mean(%all_sci%)
+export("class mean math    : %m1%")
+export("class mean english : %m2%")
+export("class mean science : %m3%")
+export("top student        : %best_name% (%best_total%)")

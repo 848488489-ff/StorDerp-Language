@@ -1,0 +1,8 @@
+// StorDerp hello world
+// Define with `!`, compute with &-prefixed operators, assign with `=`, print with export().
+
+a ! 8
+%a% &* 2 = b
+export("Hello from StorDerp!")
+export("a = %a%, b = %b%")
+export("a + b = ", %a% &+ %b%)

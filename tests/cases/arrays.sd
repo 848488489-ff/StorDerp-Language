@@ -1,0 +1,78 @@
+// Arrays and the data-analysis / array part of the standard library.
+data ! [7, 3, 9, 1, 5, 3, 8]
+
+export("sort:", sort([7, 3, 9, 1, 5, 3, 8]))
+export("rsort:", rsort([7, 3, 9, 1, 5, 3, 8]))
+export("reverse:", reverse([1, 2, 3, 4]))
+export("sort strings:", sort(["pear", "apple", "banana", "orange"]))
+
+// sort works in place and returns the same array
+work ! [3, 1, 2]
+work_sorted ! sort(%work%)
+export("in-place: work=%work% result=%work_sorted%")
+
+s ! sum(%data%)
+med ! median(%data%)
+mo ! mode(%data%)
+mn ! min(%data%)
+mx ! max(%data%)
+export("sum=%s% median=%med% mode=%mo% min=%mn% max=%mx%")
+
+avg3 ! round(avg(%data%) &* 1000) &/ 1000
+var3 ! round(variance(%data%) &* 1000) &/ 1000
+sd3 ! round(stddev(%data%) &* 1000) &/ 1000
+export("avg=%avg3% variance=%var3% stddev=%sd3%")
+p25 ! percentile(%data%, 25)
+p50 ! percentile(%data%, 50)
+p75 ! percentile(%data%, 75)
+p90w ! round(percentile(%data%, 90) &* 10) &/ 10
+export("percentiles: %p25% %p50% %p75% %p90w%")
+bounds ! range_stats(%data%)
+export("range_stats: %bounds%")
+uniq ! unique([1, 2, 2, 3, 1, 4])
+export("unique: %uniq%")
+c3 ! count(%data%, 3)
+c42 ! count(%data%, 42)
+export("count: %c3% %c42%")
+
+// empty-array behaviour of statistical functions
+empty ! []
+e0 ! sum(%empty%)
+e1 ! avg(%empty%)
+e2 ! median(%empty%)
+e3 ! min(%empty%)
+e4 ! range_stats(%empty%)
+export("empty: sum=%e0% avg=%e1% median=%e2% min=%e3% bounds=%e4%")
+
+// range
+export("range:", range(0, 5), range(4), range(2, 6))
+rlen ! len(range(0, 10))
+export("range len: %rlen%")
+
+// push / pop / set / insert / remove / get
+bag ! [1, 2, 3]
+push(%bag%, 4)
+popped ! pop(%bag%)
+set(%bag%, 1, 99)
+insert(%bag%, 0, 7)
+insert(%bag%, 99, 5)
+remove(%bag%, 2)
+remove(%bag%, &-1)
+g1 ! get(%bag%, 10, "miss")
+g2 ! get(%bag%, 1)
+g3 ! get(%bag%, &-1)
+g4 ! get("hello", 1)
+g5 ! get("hello", &-1, "?")
+export("bag=%bag% popped=%popped% gets=%g1%,%g2%,%g3%,%g4%,%g5%")
+blen ! len(%bag%)
+has3 ! contains(%bag%, 3)
+has8 ! contains(%bag%, 8)
+export("bag len=%blen% contains 3=%has3% contains 8=%has8%")
+
+// conversion and joining
+conv ! to_numbers(["1.5", "2", "x", 3, true])
+export("to_numbers: %conv%")
+joined ! join([1, 2, 3], "-")
+export("join: %joined%")
+merged ! [1, 2] &+ [3, 4]
+export("concat: %merged%")

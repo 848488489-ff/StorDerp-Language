@@ -1,0 +1,12 @@
+fib(10)=55 fact(5)=120
+even/odd: true false false true
+add: 5
+nothing=nil type=nil echo=only/nil
+gcd: 6 1
+first_over: 9 -1
+counter=7 b1=2 b2=7
+global g=10 shadow=5
+inside: answer:42 (value=42)
+returned: answer:42
+outer(10)=21
+user min: 4

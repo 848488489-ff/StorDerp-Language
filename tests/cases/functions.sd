@@ -1,0 +1,110 @@
+// Functions: recursion, mutual recursion, forward calls, scoping, nested functions.
+
+func fib(n) {
+    when (%n% &<= 1) { give %n% }
+    give fib(%n% &- 1) &+ fib(%n% &- 2)
+}
+func fact(n) {
+    when (%n% &<= 1) { give 1 }
+    give %n% &* fact(%n% &- 1)
+}
+// forward reference: is_odd is defined later
+func is_even(n) {
+    when (%n% &== 0) { give true }
+    give is_odd(%n% &- 1)
+}
+func is_odd(n) {
+    when (%n% &== 0) { give false }
+    give is_even(%n% &- 1)
+}
+f10 ! fib(10)
+f5 ! fact(5)
+export("fib(10)=%f10% fact(5)=%f5%")
+export("even/odd:", is_even(10), is_odd(10), is_even(7), is_odd(7))
+
+// params may be written with or without percent signs in the declaration
+func add(%x%, %y%) {
+    give %x% &+ %y%
+}
+sum5 ! add(2, 3)
+export("add: %sum5%")
+
+// bare give returns nil; missing arguments become nil
+func nothing() { give }
+func echo(a, b) {
+    give str(%a%) &+ "/" &+ str(%b%)
+}
+n1 ! nothing()
+e1 ! echo("only")
+t1 ! type(%n1%)
+export("nothing=%n1% type=%t1% echo=%e1%")
+
+// gcd: give from inside a loop
+func gcd(a, b) {
+    loop (true) {
+        when (%b% &== 0) { give %a% }
+        %a% &% %b% = t
+        %b% = a
+        %t% = b
+    }
+}
+g1 ! gcd(48, 18)
+g2 ! gcd(17, 5)
+export("gcd: %g1% %g2%")
+
+// give from inside each
+func first_over(arr, limit) {
+    each %v% in %arr% {
+        when (%v% &> %limit%) { give %v% }
+    }
+    give &-1
+}
+fo ! first_over([1, 5, 9, 12], 7)
+none ! first_over([1, 2], 7)
+export("first_over: %fo% %none%")
+
+// globals are visible in functions, assignment updates them
+counter ! 0
+func bump(step) {
+    %counter% &+ %step% = counter
+    give %counter%
+}
+b1 ! bump(2)
+b2 ! bump(5)
+export("counter=%counter% b1=%b1% b2=%b2%")
+
+// `!` inside a function creates/updates a local, shadowing the global
+g ! 10
+func shadow() {
+    g ! 5
+    give %g%
+}
+sh ! shadow()
+export("global g=%g% shadow=%sh%")
+
+// export() inside a function interpolates the function's local variables
+func show(prefix, value) {
+    local ! %prefix% &+ ":" &+ str(%value%)
+    export("inside: %local% (value=%value%)")
+    give %local%
+}
+msg ! show("answer", 42)
+export("returned: %msg%")
+
+// nested function definitions act as global functions
+func outer(x) {
+    func inner(y) {
+        give %y% &* 2
+    }
+    give inner(%x%) &+ 1
+}
+o ! outer(10)
+export("outer(10)=%o%")
+
+// a user function can override a standard library name
+func min(a, b) {
+    when (%a% &< %b%) { give %a% }
+    give %b%
+}
+m ! min(9, 4)
+export("user min: %m%")

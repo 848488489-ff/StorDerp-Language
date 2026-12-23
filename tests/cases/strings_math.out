@@ -1,0 +1,14 @@
+upper: [  STORDERP, LANGUAGE, FAST  ]
+lower: [abc def 123] trim: [hi]
+split: [a, b, , c]
+join: a|b||c
+split empty sep: [abc]
+contains: true false index_of: 2 -1
+slice: [bcd] [cdef] [] [ab]
+replace: [1 two 1] [bb] [abc]
+len: 5
+num: 42.5 0 1 str: 123 [1, 2]
+types: number string array bool nil
+string compare: true true true true
+math: 3.5 2 3 3 9 1024
+not: false true

@@ -1,0 +1,9 @@
+write=true lines=[alpha, beta, gamma]
+text=[alpha
+beta
+gamma
+]
+rows=[[name, score], [ann, 90], [bob, 75], [cid, 88]]
+scores=[90, 75, 88] total=253 mean=84.3333 max=90
+no_nl=[one, two]
+semi=[[a, b], [1, 2]]

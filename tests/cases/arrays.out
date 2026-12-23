@@ -1,0 +1,19 @@
+sort: [1, 3, 3, 5, 7, 8, 9]
+rsort: [9, 8, 7, 5, 3, 3, 1]
+reverse: [4, 3, 2, 1]
+sort strings: [apple, banana, orange, pear]
+in-place: work=[1, 2, 3] result=[1, 2, 3]
+sum=36 median=5 mode=3 min=1 max=9
+avg=5.143 variance=7.551 stddev=2.748
+percentiles: 3 5 7.5 8.4
+range_stats: [1, 9, 8]
+unique: [1, 2, 3, 4]
+count: 2 0
+empty: sum=0 avg=0 median=nil min=nil bounds=[]
+range: [0, 1, 2, 3, 4] [0, 1, 2, 3] [2, 3, 4, 5]
+range len: 10
+bag=[7, 1, 3] popped=4 gets=miss,1,3,e,o
+bag len=3 contains 3=true contains 8=false
+to_numbers: [1.5, 2, 0, 3, 1]
+join: 1-2-3
+concat: [1, 2, 3, 4]

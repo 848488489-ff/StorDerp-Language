@@ -1,0 +1,6 @@
+// Top-level give inside a nested block also ends the program.
+when (true) {
+    export("inside when")
+    give
+}
+export("unreachable")
