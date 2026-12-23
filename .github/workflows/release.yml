@@ -1,0 +1,84 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux-x86_64
+            asset: storderp-linux-x86_64
+          - os: macos-latest
+            name: macos-arm64
+            asset: storderp-macos-arm64
+          - os: windows-latest
+            name: windows-x86_64
+            asset: storderp-windows-x86_64.exe
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up MSYS2 (Windows)
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: mingw-w64-x86_64-gcc
+
+      - name: Build native binary
+        shell: bash
+        run: |
+          gcc -O2 -std=gnu11 -Wall -Wextra -Wno-format-truncation -o storderp.exe \
+              src/main.c src/value.c src/lexer.c src/parser.c src/bytecode.c src/stdlib.c src/cgen.c -lm
+          cp storderp.exe "${{ matrix.asset }}"
+          ls -la "${{ matrix.asset }}"
+
+      - name: Run interpreter + bytecode tests
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          python3 tests/run_tests.py --no-compile || python tests/run_tests.py --no-compile
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: List artifacts
+        run: ls -la artifacts
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/*
+          generate_release_notes: true
+          body: |
+            StorDerp 1.0.0 — a small, fast, dynamically typed language written in C
+            for sorting, data analysis, and quick scripts.
+
+            - Dual-mode: bytecode interpreter (`.sdbc` files) + transpile-to-C native executables.
+            - Both modes share one C implementation of the value model and standard library.
+            - Custom syntax, complete control flow, data-analysis stdlib, bilingual docs, 47-check test suite.
+            - License: Unlicense (public domain).
+
+            Binaries are built by GitHub Actions for Linux (x86_64), macOS (arm64), and Windows (x86_64).
