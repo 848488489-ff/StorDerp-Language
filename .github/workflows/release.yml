@@ -19,9 +19,6 @@ jobs:
           - os: ubuntu-latest
             name: linux-x86_64
             asset: storderp-linux-x86_64
-          - os: macos-latest
-            name: macos-arm64
-            asset: storderp-macos-arm64
           - os: windows-latest
             name: windows-x86_64
             asset: storderp-windows-x86_64.exe
