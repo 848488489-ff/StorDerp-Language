@@ -39,9 +39,11 @@ jobs:
       - name: Build native binary
         shell: bash
         run: |
-          gcc -O2 -std=gnu11 -Wall -Wextra -Wno-format-truncation -o storderp.exe \
+          if [ "$RUNNER_OS" = "Windows" ]; then OUT=storderp.exe; else OUT=storderp; fi
+          CC_BIN="${CC:-gcc}"
+          "$CC_BIN" -O2 -std=gnu11 -Wall -Wextra -Wno-format-truncation -o "$OUT" \
               src/main.c src/value.c src/lexer.c src/parser.c src/bytecode.c src/stdlib.c src/cgen.c -lm
-          cp storderp.exe "${{ matrix.asset }}"
+          cp "$OUT" "${{ matrix.asset }}"
           ls -la "${{ matrix.asset }}"
 
       - name: Run interpreter + bytecode tests
